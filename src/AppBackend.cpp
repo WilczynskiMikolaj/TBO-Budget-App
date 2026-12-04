@@ -94,3 +94,15 @@ bool AppBackend::wyczyscRecentFiles() {
 bool AppBackend::otworzOstatniPlik(const QString &sciezka){
     return otworzCsv(QUrl::fromLocalFile(sciezka));
 }
+
+double AppBackend::obliczSrednia(){
+    return m_calculator.obliczSrednia(m_wpisyModel.getWpisy());
+}
+
+double AppBackend::obliczSredniaPrzychody(){
+    return m_calculator.obliczSrednia(m_wpisyModel.getWpisy(),"Przychód");
+}
+
+double AppBackend::obliczSredniaWydatki(){
+    return m_calculator.obliczSrednia(m_wpisyModel.getWpisy(),"Wydatek");
+}

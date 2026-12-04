@@ -10,6 +10,7 @@
 #include "WpisModel.hpp"
 #include "CsvManager.hpp"
 #include "Recents.hpp"
+#include "Calculator.hpp"
 
 class AppBackend : public QObject{
 
@@ -28,6 +29,9 @@ class AppBackend : public QObject{
         Q_INVOKABLE bool otworzOstatniPlik(const QString &sciezka);
         Q_INVOKABLE bool otworzCsv(const QUrl &url);
         Q_INVOKABLE bool wyczyscRecentFiles();
+        Q_INVOKABLE double obliczSrednia();
+        Q_INVOKABLE double obliczSredniaPrzychody();
+        Q_INVOKABLE double obliczSredniaWydatki();
         
         int wpisCount() const;
         QAbstractItemModel* wpisyModel();
@@ -37,11 +41,11 @@ class AppBackend : public QObject{
     signals:
         void wpisCountChanged();
         void recentFilesChanged();
-        
 
     private:
         WorkbookManager m_workbook;
         WpisModel m_wpisyModel;
         CsvManager m_csvManager;
         Recents m_recentFiles;
+        Calculator m_calculator;
 };

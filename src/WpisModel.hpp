@@ -28,6 +28,10 @@ public:
 
     QHash<int, QByteArray> roleNames() const override;
 
+    const QVector<Wpis>& getWpisy() const {
+        return m_wpisy;
+    }
+
 private:
     QVector<Wpis> m_wpisy;
 };

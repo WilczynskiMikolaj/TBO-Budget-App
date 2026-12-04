@@ -25,6 +25,8 @@ qt_add_executable(TBO
     src/CsvManager.cpp
     src/Recents.cpp
     src/Recents.hpp
+    src/Calculator.cpp
+    src/Calculator.hpp
 )
 
 set_target_properties(TBO PROPERTIES
