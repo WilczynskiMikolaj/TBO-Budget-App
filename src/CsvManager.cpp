@@ -165,38 +165,67 @@ bool CsvManager::odczytaj(const QString &sciezka, QVector<Wpis> &wpisy) const{
     if (wiersze[0] != QStringList({"data", "typ", "kwota", "komentarz"}))
         return false;
 
-    QVector<Wpis> noweWpisy;
+    QVector<Wpis*> noweWpisy;
 
     for (qsizetype i = 1; i < wiersze.size(); ++i){
         const QStringList &kolumny = wiersze[i];
 
         if (kolumny.size() != 4)
+        {
+            for (Wpis *w : noweWpisy)
+                delete w;
+
             return false;
+        }
 
-        Wpis wpis;
+        Wpis *wpis = new Wpis;
 
-        wpis.date = QDate::fromString(
+        wpis->date = QDate::fromString(
             kolumny[0], "yyyy-MM-dd"
-        );
+            );
 
-        wpis.type = kolumny[1].trimmed();
+        wpis->type = kolumny[1].trimmed();
 
         bool ok = false;
-        wpis.amount = kolumny[2].trimmed().toDouble(&ok);
+        wpis->amount = kolumny[2].trimmed().toDouble(&ok);
 
-        wpis.comment = kolumny[3];
+        wpis->comment = kolumny[3];
 
-        if (!wpis.date.isValid() ||
-            (wpis.type != "Przychód" && wpis.type != "Wydatek") ||
-            !ok || !std::isfinite(wpis.amount) ||
-            wpis.amount <= 0)
+        if (!wpis->date.isValid() ||
+            (wpis->type != "Przychód" && wpis->type != "Wydatek") ||
+            !ok || !std::isfinite(wpis->amount) ||
+            wpis->amount <= 0)
         {
+            delete wpis;
+
+            for (Wpis *w : noweWpisy)
+                delete w;
+
             return false;
         }
 
         noweWpisy.append(wpis);
     }
 
-    wpisy = noweWpisy;
+    QVector<Wpis> wynik;
+
+    wynik.reserve(noweWpisy.size());
+
+    for (Wpis *w : noweWpisy)
+    {
+        wynik.append(std::move(*w));
+
+        //No delete = memory leak :)
+        delete w;
+    }
+
+    //Żeby widzieć jak zu życie ramu idzie do góry
+    // for(int i = 0; i < 1000000; i++)
+    // {
+    //     Wpis* thisisstupid = new Wpis;
+    // }
+
+    wpisy = std::move(wynik);
+
     return true;
 }
