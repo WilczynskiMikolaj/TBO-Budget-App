@@ -33,13 +33,17 @@ bool AppBackend::addWpis(const QString &date, const QString &type, double amount
     if (!std::isfinite(amount) || amount <= 0)
         return false;
 
-    Wpis wpis;
-    wpis.date = parsedDate;
-    wpis.type = type;
-    wpis.amount = amount;
-    wpis.comment = comment.trimmed();
+    //Wykorzystanie niezainicjalizowanej pamięci
+    // Wpis* wpis;
+    Wpis* wpis = new Wpis();
+    wpis->date = parsedDate;
+    wpis->type = type;
+    wpis->amount = amount;
+    wpis->comment = comment.trimmed();
 
-    m_workbook.addWpis(wpis);
+    m_workbook.addWpis(std::move(*wpis));
+
+    delete wpis;
 
     return true;
 }
