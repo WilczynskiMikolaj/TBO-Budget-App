@@ -41,8 +41,13 @@ bool AppBackend::addWpis(const QString &date, const QString &type, double amount
     wpis->amount = amount;
     wpis->comment = comment.trimmed();
 
+
+    //Błędy czasu życia obiektów - wykorzystanie wpisu po zwolnieniu pamięci
+    //delete wpis;
     m_workbook.addWpis(std::move(*wpis));
 
+    //podwójny delete
+    //delete wpis;
     delete wpis;
 
     return true;
