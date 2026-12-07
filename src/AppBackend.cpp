@@ -115,3 +115,43 @@ double AppBackend::obliczSredniaPrzychody(){
 double AppBackend::obliczSredniaWydatki(){
     return m_calculator.obliczSrednia(m_wpisyModel.getWpisy(),"Wydatek");
 }
+
+double AppBackend::obliczSumaPrzychody(){
+    return m_calculator.obliczSuma(m_wpisyModel.getWpisy(),"Przychód");
+}
+
+double AppBackend::obliczSumaWydatki(){
+    return m_calculator.obliczSuma(m_wpisyModel.getWpisy(),"Wydatek");
+}
+
+double AppBackend::obliczMinPrzychody(){
+    return m_calculator.obliczMin(m_wpisyModel.getWpisy(),"Przychód");
+}
+
+double AppBackend::obliczMinWydatki(){
+    return m_calculator.obliczMin(m_wpisyModel.getWpisy(),"Wydatek");
+}
+
+double AppBackend::obliczMaxPrzychody(){
+    return m_calculator.obliczMax(m_wpisyModel.getWpisy(),"Przychód");
+}
+
+double AppBackend::obliczMaxWydatki(){
+    return m_calculator.obliczMax(m_wpisyModel.getWpisy(),"Wydatek");
+}
+
+double AppBackend::obliczMedianaPrzychody(){
+    return m_calculator.obliczMediana(m_wpisyModel.getWpisy(),"Przychód");
+}
+
+double AppBackend::obliczMedianaWydatki(){
+    return m_calculator.obliczMediana(m_wpisyModel.getWpisy(),"Wydatek");
+}
+
+double AppBackend::obliczBilans(){
+    return m_calculator.obliczBilans(m_wpisyModel.getWpisy());
+}
+
+double AppBackend::obliczProcentOszczednosci(){
+    return m_calculator.obliczProcentOszczednosci(m_wpisyModel.getWpisy());
+}

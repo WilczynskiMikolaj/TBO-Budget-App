@@ -32,6 +32,16 @@ class AppBackend : public QObject{
         Q_INVOKABLE double obliczSrednia();
         Q_INVOKABLE double obliczSredniaPrzychody();
         Q_INVOKABLE double obliczSredniaWydatki();
+        Q_INVOKABLE double obliczSumaPrzychody();
+        Q_INVOKABLE double obliczSumaWydatki();
+        Q_INVOKABLE double obliczMinPrzychody();
+        Q_INVOKABLE double obliczMinWydatki();
+        Q_INVOKABLE double obliczMaxPrzychody();
+        Q_INVOKABLE double obliczMaxWydatki();
+        Q_INVOKABLE double obliczMedianaPrzychody();
+        Q_INVOKABLE double obliczMedianaWydatki();
+        Q_INVOKABLE double obliczBilans();
+        Q_INVOKABLE double obliczProcentOszczednosci();
         
         int wpisCount() const;
         QAbstractItemModel* wpisyModel();
