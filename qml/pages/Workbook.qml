@@ -225,6 +225,11 @@ Rectangle {
                             return
                         }
 
+                        //if (!backend.addWpis(dateField.text, typeField.currentText, amount, commentField.text)) {
+                        //    errorText.text = "Sprawdź datę i dane wpisu."
+                        //    return
+                        //}
+
                         amountField.text = ""
                         commentField.text = ""
                         errorText.text = ""
